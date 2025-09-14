@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Начнем!: Сложносочиненные предложения</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #fad0c4);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #333;
+            height: 100vh;
+            overflow: hidden;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .setup-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+        }
+        .setup-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+            border: 5px solid #ff6b6b;
+        }
+        .setup-title {
+            font-size: 2.5rem;
+            color: #ff6b6b;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .team-setup {
+            margin-bottom: 2rem;
+        }
+        .team-setup h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        .team-input {
+            width: 100%;
+            padding: 1rem;
+            border: 3px solid #ff6b6b;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-family: 'Comic Sans MS', cursive;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: #fff8f8;
+        }
+        .start-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', cursive;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+        .game-header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #ff6b6b;
+            backdrop-filter: blur(10px);
+            flex-shrink: 0;
+        }
+        .team {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 3px solid;
+        }
+        .team1 {
+            border-color: #ff6b6b;
+        }
+        .team2 {
+            border-color: #4ecdc4;
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            border: 3px solid;
+            transition: all 0.3s ease;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .team1 .avatar {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border-color: #ff6b6b;
+        }
+        .team2 .avatar {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            border-color: #4ecdc4;
+        }
+        .team-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .team-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        .score {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #666;
+        }
+        .score-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            z-index: 2000;
+            border: 3px solid #ff6b6b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: scorePopup 2s ease-out forwards;
+        }
+        @keyframes scorePopup {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1) translateY(-100px);
+            }
+        }
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .game-container {
+            flex: 1;
+            display: flex;
+            padding: 1rem;
+            gap: 1rem;
+            min-height: 0;
+        }
+        .game-board {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 0.5rem;
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            gap: 4px;
+            border: 3px solid #ff6b6b;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        .cell {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            border: 1px solid #e17055;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.7rem;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 2px;
+        }
+        .cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        .cell.special {
+            background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+            border-color: #e84393;
+            animation: wiggle 1s infinite;
+            font-size: 1rem;
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            75% { transform: rotate(-2deg); }
+        }
+        .cell.hidden {
+            background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+            border-color: #e84393;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .cell.hidden:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        .piece {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            z-index: 10;
+            transition: all 0.5s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            animation: pieceGlow 2s infinite alternate;
+        }
+        @keyframes pieceGlow {
+            from { box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+            to { box-shadow: 0 3px 15px rgba(255,107,107,0.6); }
+        }
+        .piece.team1 {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        }
+        .piece.team2 {
+            background: linear-gradient(135deg, #4ecdc4, #26a69a);
+        }
+        .controls {
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+        .dice-container {
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid #ff6b6b;
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .dice-container h3 {
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        .dice {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            border: 3px solid #e17055;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0.5rem auto;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .dice:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .dice.rolling {
+            animation: diceRoll 1s ease-in-out;
+        }
+        @keyframes diceRoll {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(360deg) scale(1.2); }
+            100% { transform: rotate(720deg) scale(1); }
+        }
+        .dice-dots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 3px;
+            width: 100%;
+            height: 100%;
+            padding: 5px;
+        }
+        .dot {
+            width: 5px;
+            height: 5px;
+            background: #333;
+            border-radius: 50%;
+        }
+        .roll-btn {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', cursive;
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.4);
+        }
+        .roll-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 184, 148, 0.6);
+        }
+        .roll-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #ddd;
+            transform: none;
+            box-shadow: none;
+        }
+        .current-player {
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid #ff6b6b;
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .current-player h3 {
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        .current-player #currentTeam {
+            color: #333;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            font-weight: bold;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: white;
+            border: 5px solid #ff6b6b;
+            border-radius: 25px;
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            text-align: left;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            animation: modalBounce 0.5s ease-out;
+        }
+        @keyframes modalBounce {
+            0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        #questionTitle {
+            color: #ff6b6b;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #ff6b6b;
+            padding-bottom: 0.5rem;
+        }
+        .question {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            color: #333;
+            font-weight: bold;
+        }
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .answer-btn {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            border: 3px solid #e17055;
+            padding: 1.2rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            color: #333;
+            font-size: 1rem;
+            font-weight: bold;
+            position: relative;
+            font-family: 'Comic Sans MS', cursive;
+        }
+        .answer-btn:hover {
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .answer-btn.correct {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            border-color: #00a085;
+            color: white;
+            animation: correctAnswer 0.5s ease-out;
+        }
+        @keyframes correctAnswer {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .answer-btn.correct::before {
+            content: '✓';
+            position: absolute;
+            right: 1rem;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .answer-btn.incorrect {
+            background: linear-gradient(135deg, #e17055, #d63031);
+            border-color: #c0392b;
+            color: white;
+            animation: incorrectAnswer 0.5s ease-out;
+        }
+        @keyframes incorrectAnswer {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+        .answer-btn.incorrect::before {
+            content: '✗';
+            position: absolute;
+            right: 1rem;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .victory-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ff6b6b, #4ecdc4);
+            background-size: 400% 400%;
+            animation: victoryGradient 2s ease infinite;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        @keyframes victoryGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .victory-content {
+            text-align: center;
+            color: #333;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 30px;
+            border: 5px solid #ff6b6b;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: victoryContentPulse 1s infinite alternate;
+        }
+        @keyframes victoryContentPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        .victory-title {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            animation: victoryBounce 1s infinite;
+            color: #ff6b6b;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        @keyframes victoryBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(0deg); }
+            40% { transform: translateY(-30px) rotate(-5deg); }
+            60% { transform: translateY(-15px) rotate(5deg); }
+        }
+        .winner-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            margin: 0 auto 2rem;
+            border: 5px solid #333;
+            animation: winnerSpin 2s infinite linear, avatarPulse 1.5s infinite alternate;
+        }
+        @keyframes winnerSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes avatarPulse {
+            0% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.7); }
+            100% { box-shadow: 0 0 40px rgba(78, 205, 196, 0.9); }
+        }
+        .winner-text {
+            font-size: 2rem; /* Уменьшен размер шрифта для размещения двух строк */
+            margin-bottom: 2rem;
+            color: #333;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: textGlow 2s infinite alternate;
+        }
+        @keyframes textGlow {
+            0% { text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+            100% { text-shadow: 3px 3px 20px rgba(255, 107, 107, 0.6); }
+        }
+        .restart-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 1.5rem 3rem;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', cursive;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            animation: btnPulse 2s infinite;
+        }
+        @keyframes btnPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .restart-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
+        }
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 768px) {
+            .game-header {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.5rem;
+            }
+            .game-title {
+                font-size: 1.2rem;
+            }
+            .team {
+                padding: 0.5rem 1rem;
+            }
+            .avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+            .team-name {
+                font-size: 0.9rem;
+            }
+            .score {
+                font-size: 0.8rem;
+            }
+            .game-container {
+                flex-direction: column;
+                padding: 0.5rem;
+                gap: 0.5rem;
+            }
+            .controls {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .dice-container, .current-player {
+                width: 48%;
+                padding: 0.8rem;
+            }
+            .dice {
+                width: 50px;
+                height: 50px;
+            }
+            .dice-dots {
+                padding: 3px;
+            }
+            .dot {
+                width: 4px;
+                height: 4px;
+            }
+            .roll-btn {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            .game-board {
+                padding: 0.3rem;
+                gap: 3px;
+            }
+            .cell {
+                font-size: 0.5rem;
+                border-radius: 5px;
+            }
+            .piece {
+                width: 10px;
+                height: 10px;
+            }
+            .setup-content {
+                padding: 1.5rem;
+            }
+            .setup-title {
+                font-size: 1.8rem;
+            }
+            .team-setup h3 {
+                font-size: 1.2rem;
+            }
+            .team-input {
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+            .start-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1.1rem;
+            }
+            .victory-title {
+                font-size: 2rem;
+            }
+            .winner-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+            .winner-text {
+                font-size: 1.2rem;
+            }
+            .restart-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+        @media (max-height: 600px) {
+            .setup-content {
+                padding: 1rem;
+            }
+            .setup-title {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+            .team-setup {
+                margin-bottom: 1rem;
+            }
+            .team-setup h3 {
+                font-size: 1.3rem;
+                margin-bottom: 0.5rem;
+            }
+            .team-input {
+                padding: 0.7rem;
+                font-size: 1.1rem;
+                margin-bottom: 0.8rem;
+            }
+            .start-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="setup-screen" id="setupScreen">
+        <div class="setup-content">
+            <h1 class="setup-title">🎮 Начнем! 🎮</h1>
+            <div class="team-setup">
+                <h3>🔥 Команда 1:</h3>
+                <input type="text" class="team-input" id="team1Name" placeholder="Введите название команды" maxlength="20">
+            </div>
+            <div class="team-setup">
+                <h3>💎 Команда 2:</h3>
+                <input type="text" class="team-input" id="team2Name" placeholder="Введите название команды" maxlength="20">
+            </div>
+            <button class="start-btn" onclick="startGame()">НАЧАТЬ ИГРУ!</button>
+        </div>
+    </div>
+    <div class="game-header">
+        <div class="team team1">
+            <div class="avatar">🔥</div>
+            <div class="team-info">
+                <div class="team-name" id="displayTeam1">Команда Огонь</div>
+                <div class="score" id="score1">0 очков</div>
+            </div>
+        </div>
+        <h1 class="game-title">🎯 Сложносочиненные предложения 🎯</h1>
+        <div class="team team2">
+            <div class="avatar">💎</div>
+            <div class="team-info">
+                <div class="team-name" id="displayTeam2">Команда Алмаз</div>
+                <div class="score" id="score2">0 очков</div>
+            </div>
+        </div>
+    </div>
+    <div class="game-container">
+        <div class="game-board" id="gameBoard"></div>
+        <div class="controls">
+            <div class="dice-container">
+                <h3>🎲 Кубик удачи</h3>
+                <div class="dice" id="dice" onclick="rollDice()">
+                    <div class="dice-dots" id="diceDots"></div>
+                </div>
+                <button class="roll-btn" id="rollBtn" onclick="rollDice()">БРОСИТЬ! 🚀</button>
+            </div>
+            <div class="current-player">
+                <h3>Ход команды:</h3>
+                <div class="avatar" id="currentAvatar">🔥</div>
+                <div id="currentTeam">Огонь</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="questionModal">
+        <div class="modal-content">
+            <h3 id="questionTitle">Вопрос</h3>
+            <div class="question" id="questionText"></div>
+            <div class="answers" id="answersContainer"></div>
+        </div>
+    </div>
+    <div class="victory-screen" id="victoryScreen">
+        <div class="victory-content">
+            <div class="victory-title">🏆 ПОБЕДА! 🏆</div>
+            <div class="winner-avatar" id="winnerAvatar"></div>
+            <h2 class="winner-text" id="winnerText"></h2>
+            <!-- Новый блок для отображения очков обоих игроков -->
+            <div class="winner-text" id="scoresText"></div>
+            <button class="restart-btn" onclick="restartGame()">НОВАЯ ИГРА! 🎮</button>
+        </div>
+    </div>
+    <script>
+        // Игровые данные
+        let currentPlayer = 1;
+        let playerPositions = [0, 0];
+        let scores = [0, 0];
+        let gameEnded = false;
+        let teamNames = ['Команда Огонь', 'Команда Алмаз'];
+        let maxRounds = 20; // Максимальное количество раундов
+        let currentRound = 0;
+        let hasReachedFinish = false; // Флаг, достиг ли кто-то финиша
+
+        // Аудио контекст для звуков
+        let audioContext;
+        function initAudio() {
+            if (!audioContext) {
+                try {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    console.log("Web Audio API не поддерживается в этом браузере");
+                }
+            }
+        }
+        function playSound(type) {
+            initAudio();
+            if (!audioContext) return;
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            switch(type) {
+                case 'correct':
+                case 'like':
+                    oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+                    oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.4);
+                    break;
+                case 'incorrect':
+                case 'dislike':
+                    oscillator.frequency.setValueAtTime(220, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(110, audioContext.currentTime + 0.3);
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                    break;
+                case 'bonus':
+                case 'wow':
+                    const freqs = [440, 660, 880, 1100, 880, 660];
+                    freqs.forEach((freq, i) => {
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioContext.destination);
+                        osc.frequency.setValueAtTime(freq, audioContext.currentTime + i * 0.1);
+                        gain.gain.setValueAtTime(0.2, audioContext.currentTime + i * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + i * 0.1 + 0.3);
+                        osc.start(audioContext.currentTime + i * 0.1);
+                        osc.stop(audioContext.currentTime + i * 0.1 + 0.3);
+                    });
+                    break;
+                case 'penalty':
+                case 'bruh':
+                    oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.2);
+                    oscillator.frequency.setValueAtTime(100, audioContext.currentTime + 0.4);
+                    gainNode.gain.setValueAtTime(0.4, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.8);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.8);
+                    break;
+                case 'victory':
+                    const victoryNotes = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1046.50, 783.99, 659.25, 523.25];
+                    victoryNotes.forEach((freq, i) => {
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioContext.destination);
+                        osc.frequency.setValueAtTime(freq, audioContext.currentTime + i * 0.15);
+                        gain.gain.setValueAtTime(0.3, audioContext.currentTime + i * 0.15);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + i * 0.15 + 0.4);
+                        osc.start(audioContext.currentTime + i * 0.15);
+                        osc.stop(audioContext.currentTime + i * 0.15 + 0.4);
+                    });
+                    setTimeout(() => {
+                        const finalChord = [523.25, 659.25, 783.99];
+                        finalChord.forEach((freq, i) => {
+                            const osc = audioContext.createOscillator();
+                            const gain = audioContext.createGain();
+                            osc.connect(gain);
+                            gain.connect(audioContext.destination);
+                            osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+                            gain.gain.setValueAtTime(0.4, audioContext.currentTime);
+                            gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                            osc.start(audioContext.currentTime);
+                            osc.stop(audioContext.currentTime + 1);
+                        });
+                    }, 1200);
+                    break;
+                case 'dice':
+                    for (let i = 0; i < 5; i++) {
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioContext.destination);
+                        osc.frequency.setValueAtTime(200 + Math.random() * 200, audioContext.currentTime + i * 0.05);
+                        gain.gain.setValueAtTime(0.1, audioContext.currentTime + i * 0.05);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + i * 0.05 + 0.1);
+                        osc.start(audioContext.currentTime + i * 0.05);
+                        osc.stop(audioContext.currentTime + i * 0.05 + 0.1);
+                    }
+                    break;
+            }
+        }
+        // Начало игры
+        function startGame() {
+            const team1Input = document.getElementById('team1Name').value.trim();
+            const team2Input = document.getElementById('team2Name').value.trim();
+            if (!team1Input || !team2Input) {
+                alert('Пожалуйста, введите названия обеих команд!');
+                return;
+            }
+            teamNames[0] = team1Input;
+            teamNames[1] = team2Input;
+            document.getElementById('displayTeam1').textContent = teamNames[0];
+            document.getElementById('displayTeam2').textContent = teamNames[1];
+            document.getElementById('currentTeam').textContent = teamNames[0];
+            document.getElementById('setupScreen').style.display = 'none';
+            initGame();
+            playSound('wow');
+        }
+
+        // Задания для игры из тестовых заданий
+        const questions = [
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение.',
+                answers: [
+                    'Всё кругом зеленело и мягко волновалось под тихим дыханием ветерка.',
+                    'Солнце уже спряталось, и ночные тени быстро надвигались со стороны леса.',
+                    'Пахнет дымом, травой и немного сыростью.',
+                    'Казалось, будто всё вымерло для того, чтобы умереть на несколько часов и потом вновь ожить.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение с соединительным союзом.',
+                answers: [
+                    'То солнце припекает нестерпимо, то тучи набегают.',
+                    'Небо снова очистилось от туч, и ночь обещала быть тихою и ясною.',
+                    'И я висел над глубиною, но юность вольная сильна!',
+                    'Он несколько раз принимался за книгу, но глаза скользили по строкам, а мысли были далеко.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение с противительным союзом.',
+                answers: [
+                    'Ветер стих, и на землю опустилась прохладная ночь.',
+                    'Малый золотник, да дорог.',
+                    'Либо я найду свой путь, либо сам проложу его.',
+                    'Дождь не усиливался, зато ветер дул с небывалой силой.'
+                ],
+                correct: 3
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение с разделительным союзом.',
+                answers: [
+                    'Птицы уже не пели, и лишь изредка тихий щебет синички нарушал безмолвие леса.',
+                    'То ли жизнь становится сложнее, то ли мы сами становимся мудрее.',
+                    'Он был не только прекрасным рассказчиком, но и великолепно играл на фортепиано.',
+                    'Ночь была тёмная, но я различал и предметы, и дорогу.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'question',
+                text: 'В каком предложении на месте пропуска ставится запятая? ',
+                answers: [
+                    'Утром мы собрали вещи ( ) и быстро тронулись в путь.',
+                    'Всю  ночь бушевала метель ( ) и заносила снегом дороги и тропинки.',
+                    'С горы побежал холодный ветер ( ) и зашелестели листьями старые тополя.',
+                    'Синицы ссорились ( ) и трещали.'
+                ],
+                correct: 2
+            },
+            {
+                type: 'game',
+                text: 'Бонусное поле! Получите +2 очка!',
+                action: 'bonus'
+            },
+            {
+                type: 'question',
+                text: 'Укажите количество грамматических основ в предложении: Ветер разогнал тучи, и на небе засияли яркие, словно алмазы, звёзды, а из деревни донёсся одинокий лай собаки.',
+                answers: ['2', '3', '4', '1'],
+                correct: 1
+            },
+            {
+                type: 'question',
+                text: 'В каком предложении есть общий  второстепенный член предложения, поэтому запятая между частями сложносочинённого предложения не ставится? (знаки препинания не расставлены)',
+                answers: [
+                    'В такую ночь хорошо сидеть у костра и слушать тихие рассказы бывалых людей.',
+                    'От ветра на воде пробегала легкая рябь и шуршали прибрежные камыши.',
+                    'От костра пахло дымом и горелой травой.',
+                    'В детстве я часто проводил лето у бабушки и каждый день был наполнен новыми открытиями.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение.',
+                answers: [
+                    'Свежий ветерок пахнет полынью и мёдом.',
+                    'Казалось, будто деревья шепчутся между собой о чём-то своём.',
+                    'Здесь озеро, должно быть, было очень глубоко.',
+                    'Послышался шорох, и из кустов выскочил заяц.'
+                ],
+                correct: 3
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение с противительным союзом.',
+                answers: [
+                    'Тучи рассеялись, и выглянуло ослепительное солнце.',
+                    'Старик пытался казаться спокойным, однако дрожь в руках выдавала его волнение.',
+                    'То ливень хлынет, то вдруг выглянет солнце.',
+                    'Темнело, и сбоку несло речным холодом.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'game',
+                text: 'Штрафное поле! -1 очко!', // Изменено с "Молния! Пропустите следующий ход!"
+                action: 'penalty' // Изменено с 'skip'
+            },
+            {
+                type: 'question',
+                text: 'Укажите правильное объяснение постановки запятой в предложении или её отсутствие: По ночам подмораживало ( ) и вода в лужах замерзала.',
+                answers: [
+                    'Простое предложение с однородными сказуемыми, перед союзом И запятая не нужна.',
+                    'Сложносочинённое предложение, перед союзом И нужна запятая.',
+                    'Простое предложение с однородными дополнениями, перед союзом И запятая не нужна.',
+                    'Сложносочинённое предложение с общим второстепенным членом, перед союзом И запятая не нужна.'
+                ],
+                correct: 3
+            },
+            {
+                type: 'question',
+                text: 'Укажите количество грамматических основ в предложении: Течёт необычный ручеёк, и от него пахнет смолой разогретых на солнце сосен и терпкими ягодами калины, обглоданными птицами и устилавшими вокруг кустов все видимое оку пространство.',
+                answers: ['2', '3', '4', '1'],
+                correct: 0
+            },
+            {
+                type: 'question',
+                text: 'В каком предложении есть общий второстепенный член предложения, поэтому запятая между частями сложносочинённого предложения не ставится?',
+                answers: [
+                    'К вечеру ветер утих и море стало почти спокойным.',
+                    'На опушке леса мы остановились и стали ждать остальных.',
+                    'В детстве он много болел и часто пропускал школу.',
+                    'Ландыши обычно зацветают к концу мая и благоухают на всю опушку.'
+                ],
+                correct: 0
+            },
+            {
+                type: 'question',
+                text: 'В каком предложении на месте пропуска запятая НЕ нужна? ',
+                answers: [
+                    'После дождя выглянуло солнце ( ) и вспыхнула семицветная радуга.',
+                    'Наташа подмигнула брату ( ) и оба рассмеялись.',
+                    'Ландыши обычно зацветают к концу мая ( ) и их запах разносится на всю округу.',
+                    'На небе одна за другой зажигались звёзды ( ) и где-то далеко запел соловей.'
+                ],
+                correct: 0
+            },
+            {
+                type: 'game',
+                text: 'Штрафное поле! -1 очко!', // Изменено с "Поменяйтесь местами с соперником!"
+                action: 'penalty' // Изменено с 'swap'
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение.',
+                answers: [
+                    'С горы потянуло холодом и запахом хвои.',
+                    'Мне послышался чей-то шёпот и тихий смех.',
+                    'Выглянуло солнце, и мы смогли продолжить путь.',
+                    'Кажется, пора возвращаться домой.'
+                ],
+                correct: 2
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение с противительным союзом.',
+                answers: [
+                    'Ночью прошёл дождь, и воздух стал чистым и свежим.',
+                    'Горка с верандой обросла неслыханно яркой и густой бузиной, но её истребили под корень.',
+                    'Либо пан, либо пропал.',
+                    'Паду ли я, стрелой пронзённой, иль мимо пролетит она?.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение с разделительным союзом.',
+                answers: [
+                    'Небо затянуло тучами, и пошёл мелкий дождь.',
+                    'То ли жизнь меняется, то ли мы сами становимся другими.',
+                    'Он был стар, но духом крепок.',
+                    'В комнате было тепло и уютно.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'question',
+                text: 'В каком предложении есть общий второстепенный член, поэтому запятая между частями сложносочинённого предложения не ставится? (запятые не расставлены)',
+                answers: [
+                    'Что-то зашумело в верхушках деревьев и несколько мокрых безжизненных листьев упало на влажную землю.',
+                    'Вдалеке гремел гром и ливень стоял сплошной стеной.',
+                    'Ветер к утру ослабел и снег перестал.',
+                    'Осень и с деревьев опадают листья.'
+                ],
+                correct: 2
+            },
+            {
+                type: 'question',
+                text: 'В каком предложении на месте пропуска запятая НУЖНА?',
+                answers: [
+                    'С утра моросил дождь ( ) и было холодно и неуютно.',
+                    'В старом парке шумели вековые дубы ( ) и липы.',
+                    'Мы сидели на берегу ( ) и смотрели на проплывающие мимо облака.',
+                    'К вечеру погода испортилась ( ) и поднялся сильный ветер.'
+                ],
+                correct: 0
+            },
+            {
+                type: 'game',
+                text: 'Бросьте кубик еще раз!',
+                action: 'extra_turn'
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение.',
+                answers: [
+                    'Запахло дымком и свежеиспечённым хлебом.',
+                    'Кажется, пора бы уже и дождичку пройти.',
+                    'Стемнело, и на небе зажглись первые звёзды.',
+                    'Завтра я приду в школу и попробую списать домашнее задание.'
+                ],
+                correct: 2
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение с противительным союзом.',
+                answers: [
+                    'Ночь была тёплая, и с реки тянуло свежестью.',
+                    'Вряд ли он примет это предложение, зато его семья будет польщена.',
+                    'Либо справляемся сегодня, либо берём дополнительное время.',
+                    'Он не столько устал, сколько был разочарован.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'question',
+                text: 'Укажите сложносочинённое предложение с разделительным союзом.',
+                answers: [
+                    'Ветер утих, и море постепенно успокаивалось.',
+                    'Не то это были вспышки далёких взрывов, не то сверкали зарницы.',
+                    'Он был молод, но уже многого достиг.',
+                    'Гроза прошла, и ветка белых роз в окно мне дышит ароматом.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'question',
+                text: 'В каких примерах союз И соединяет части сложного предложения? (запятые не расставлены)',
+                answers: [
+                    'Вечерняя прохлада и тишина сходили на степь.',
+                    'Бродил я по утрам подолгу и видел вокруг много примет осени.',
+                    'Непрерывным потоком шли по шоссе легковые автомобили и не сбавляли ходу.',
+                    'Думай хорошо, и мысли созреют в добрые поступки.'
+                ],
+                correct: 3
+            },
+            {
+                type: 'question',
+                text: 'Укажите количество грамматических основ в предложении: Туман медленно поднимался от реки, открывая влажные луга, и первые лучи солнца уже золотили верхушки высоченных сосен.',
+                answers: ['2', '3', '4', '1'],
+                correct: 0
+            },
+            {
+                type: 'question',
+                text: 'Укажите верную характеристику предложения: Мне нужно было срочно отправить телеграмму, и я бежал на почту со всех ног.',
+                answers: [
+                    'Сложное предложение с союзной сочинительной связью.',
+                    'Сложное предложение с союзной сочинительной связью и общим второстепенным членом.',
+                    'Простое предложение с однородными членами предложения.',
+                    'Простое предложение с уточняющими членами предложения.'
+                ],
+                correct: 0
+            },
+            {
+                type: 'game',
+                text: 'Сокровище! +3 очка к счету!',
+                action: 'treasure'
+            },
+            {
+                type: 'question',
+                text: 'Укажите предложение, в котором НЕ НУЖНА запятая между частями сложносочинённого предложения. (запятые не расставлены)',
+                answers: [
+                    'В несчастии познаётся друг и изобличается враг.',
+                    'То снег идёт то дождь стучит по крыше.',
+                    'Мы предлагали ему помощь но он отказался и решил всё сделать самостоятельно.',
+                    'Птицы умолкли и только кузнечики стрекотали в траве.'
+                ],
+                correct: 0
+            },
+            {
+                type: 'question',
+                text: 'В каком предложении на месте пропуска запятая НУЖНА?',
+                answers: [
+                    'Любо в лесу мне бежать ( ) и листья ногой загребать.',
+                    'По ночам подмораживало ( ) и вода в лужах замерзала.',
+                    'Мы сидели у костра ( ) и пели любимые песни.',
+                    'Совсем стемнело ( ) и в темноте мы очень скоро потеряли товарищей.'
+                ],
+                correct: 3
+            },
+            {
+                type: 'question',
+                text: 'Укажите предложение, в котором нужно поставить только ОДНУ запятую.',
+                answers: [
+                    'Все дни я проводил или в одичалом липовом парке или на мельнице-ветряке стоявшей на сухом кургане.',
+                    'То снег шёл крупными хлопьями то вдруг выглядывало солнце.',
+                    'Он прилёг на диван и вскоре крепко уснул.',
+                    'Со стороны садов пахло лежалыми яблоками и свежескошенным сеном.'
+                ],
+                correct: 1
+            },
+            {
+                type: 'question',
+                text: 'Укажите цифру (ы), на месте которой (ых) нужно поставить запятую между частями ССП: Старый дом (1) молчаливый и темный (2) казалось (3) спал глубоким сном (4) и (5) только ставни (6) тихо поскрипывая (7) нарушали эту тишину.',
+                answers: [
+                    '7',
+                    '4,7.',
+                    '2,4',
+                    '4'
+                ],
+                correct: 3
+            },
+            {
+                type: 'question',
+                text: 'Укажите цифру (ы), на месте которой (ых) нужно поставить запятую между частями ССП: Месяц (1) только что выплывший из-за тучи (2) озарил громадную (3) равнину (4) и (5) в отдалении (6) мелькнула (7) одинокая фигура.',
+                answers: [
+                    '4',
+                    '4, 7',
+                    '2, 4',
+                    '7'
+                ],
+                correct: 0
+            },
+            {
+                type: 'question',
+                text: 'Укажите количество грамматических основ в предложении: Воздух был наполнен ароматом цветущей липы, и этот сладкий запах, смешиваясь с запахом скошенной травы, кружил голову.',
+                answers: ['2', '3', '4', '1'],
+                correct: 0
+            }
+        ];
+
+        // Специальные клетки (игровые задания) - теперь на 40 клетках
+        const specialCells = [5, 10, 15, 20, 25, 30, 35];
+        // Инициализация игрового поля
+        function initGame() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+            // Сброс состояния перед инициализацией доски
+            currentPlayer = 1;
+            playerPositions = [0, 0];
+            scores = [0, 0];
+            gameEnded = false;
+            currentRound = 0;
+            hasReachedFinish = false;
+            document.getElementById('score1').textContent = '0 очков';
+            document.getElementById('score2').textContent = '0 очков';
+            // Создаем клетки по змейке для 5x8 поля (40 клеток)
+            for (let row = 0; row < 5; row++) {
+                for (let col = 0; col < 8; col++) {
+                    // Для змейки: четные строки слева направо, нечетные справа налево
+                    let actualCol = row % 2 === 0 ? col : 7 - col;
+                    let index = row * 8 + actualCol;
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.id = `cell-${index}`;
+                    // Привязываем к каждой клетке индекс вопроса и скрываем, если на ней игровое действие (type: 'game')
+                    const qIdx = index % questions.length;
+                    cell.dataset.qIndex = qIdx;
+                    if (questions[qIdx] && questions[qIdx].type === 'game') {
+                        cell.classList.add('hidden');
+                        cell.textContent = '?';
+                    } else {
+                        // Нумерация клеток от 1 до 40
+                        cell.textContent = index + 1;
+                    }
+                    board.appendChild(cell);
+                }
+            }
+            // Размещаем фишки на старте
+            updatePiecePositions();
+            showDiceValue(1);
+            
+        }
+        // Обновление позиций фишек
+        function updatePiecePositions() {
+            // Удаляем старые фишки
+            document.querySelectorAll('.piece').forEach(piece => piece.remove());
+            // Добавляем фишки на текущие позиции
+            playerPositions.forEach((pos, index) => {
+                 // Используем Math.min для корректного отображения, если позиция превышает 39
+                const clampedPos = Math.min(pos, 39);
+                const cell = document.getElementById(`cell-${clampedPos}`);
+                if (cell) {
+                    const piece = document.createElement('div');
+                    piece.className = `piece team${index + 1}`;
+                    // Позиционирование фишек друг под другом
+                    piece.style.left = '50%';
+                    piece.style.transform = 'translateX(-50%)';
+                    piece.style.top = index === 0 ? '25%' : '60%';
+                    cell.appendChild(piece);
+                }
+            });
+        }
+        // Отображение точек на кубике
+        function showDiceValue(value) {
+            const diceDots = document.getElementById('diceDots');
+            diceDots.innerHTML = '';
+            const patterns = {
+                1: [4],
+                2: [0, 8],
+                3: [0, 4, 8],
+                4: [0, 2, 6, 8],
+                5: [0, 2, 4, 6, 8],
+                6: [0, 2, 3, 5, 6, 8]
+            };
+            for (let i = 0; i < 9; i++) {
+                const dot = document.createElement('div');
+                if (patterns[value] && patterns[value].includes(i)) {
+                    dot.className = 'dot';
+                }
+                diceDots.appendChild(dot);
+            }
+        }
+        // Показ всплывающего окна с баллами
+        function showScorePopup(points, isCorrect) {
+            const popup = document.createElement('div');
+            popup.className = 'score-popup';
+            if (isCorrect) {
+                popup.textContent = `+${points} 🎉`;
+                popup.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+            } else {
+                popup.textContent = `${points} 😢`;
+                popup.style.background = 'linear-gradient(135deg, #e17055, #d63031)';
+            }
+            document.body.appendChild(popup);
+            setTimeout(() => {
+                popup.remove();
+            }, 2000);
+        }
+        // Бросок кубика
+        function rollDice() {
+            if (gameEnded) return;
+            playSound('dice');
+            const dice = document.getElementById('dice');
+            const rollBtn = document.getElementById('rollBtn');
+            dice.classList.add('rolling');
+            rollBtn.disabled = true;
+            setTimeout(() => {
+                // Генерируем число от 1 до 6
+                const value = Math.floor(Math.random() * 6) + 1;
+                showDiceValue(value);
+                dice.classList.remove('rolling');
+                movePlayer(value);
+            }, 1000);
+        }
+        // Движение игрока
+        function movePlayer(steps) {
+            if (gameEnded) return; // Дополнительная проверка на всякий случай
+            const playerIndex = currentPlayer - 1;
+            const newPosition = playerPositions[playerIndex] + steps;
+
+            // Обновляем позицию игрока (ограничиваем до индекса 39)
+            playerPositions[playerIndex] = Math.min(newPosition, 39);
+            updatePiecePositions();
+            
+            // Проверка достижения финиша
+            if (playerPositions[playerIndex] >= 39) { // Клетка 40 это индекс 39
+                hasReachedFinish = true;
+                document.getElementById('rollBtn').disabled = true;
+                // Показываем фишку на финальной клетке, даём небольшую задержку и затем победный экран
+                setTimeout(() => showVictory(), 300);
+                return; // Останавливаем дальнейшее выполнение
+            }
+
+            updatePiecePositions();
+
+            // Увеличиваем счетчик раундов только для первого игрока
+            if (currentPlayer === 1) {
+                currentRound++;
+            }
+            // Проверка окончания игры по количеству раундов (на всякий случай, хотя теперь это не основное условие)
+            if (currentRound >= maxRounds) {
+                showVictory();
+                return;
+            }
+            // Показываем задание
+            setTimeout(() => {
+                showQuestion(newPosition);
+            }, 500);
+        }
+        // Показ вопроса
+        function showQuestion(position) {
+            // Корректируем позицию для массива вопросов (у нас 35 элементов)
+            const questionIndex = position % questions.length;
+            const question = questions[questionIndex];
+            const modal = document.getElementById('questionModal');
+            const questionTitle = document.getElementById('questionTitle');
+            const questionText = document.getElementById('questionText');
+            const answersContainer = document.getElementById('answersContainer');
+            if (question.type === 'game') {
+                handleGameAction(question.action);
+                return;
+            }
+            questionTitle.textContent = `Вопрос ${position + 1} 🤔`;
+            questionText.textContent = question.text;
+            answersContainer.innerHTML = '';
+            question.answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn';
+                button.textContent = answer;
+                button.onclick = () => checkAnswer(index, question.correct);
+                answersContainer.appendChild(button);
+            });
+            modal.style.display = 'flex';
+        }
+        // Проверка ответа
+        function checkAnswer(selected, correct) {
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach((btn, index) => {
+                if (index === correct) {
+                    btn.classList.add('correct');
+                } else if (index === selected && selected !== correct) {
+                    btn.classList.add('incorrect');
+                }
+                btn.disabled = true;
+            });
+            if (selected === correct) {
+                playSound('like');
+                updateScore(currentPlayer, 1);
+                showScorePopup(1, true);
+            } else {
+                playSound('dislike');
+                updateScore(currentPlayer, -1);
+                showScorePopup(-1, false);
+            }
+            setTimeout(() => {
+                document.getElementById('questionModal').style.display = 'none';
+                nextPlayer();
+            }, 2500);
+        }
+        // Игровые действия
+        function handleGameAction(action) {
+            const modal = document.getElementById('questionModal');
+            const questionTitle = document.getElementById('questionTitle');
+            const questionText = document.getElementById('questionText');
+            const answersContainer = document.getElementById('answersContainer');
+            questionTitle.textContent = 'Игровое поле! 🎮';
+            questionText.textContent = '';
+            answersContainer.innerHTML = '';
+            const continueBtn = document.createElement('button');
+            continueBtn.className = 'answer-btn';
+            continueBtn.textContent = 'Продолжить 🚀';
+            continueBtn.onclick = () => {
+                modal.style.display = 'none';
+                executeGameAction(action);
+            };
+            answersContainer.appendChild(continueBtn);
+            switch(action) {
+                case 'bonus':
+                    questionText.textContent = '🎯 Бонусное поле! Получите +2 очка!';
+                    playSound('wow');
+                    break;
+                case 'penalty': // Изменено с 'skip'
+                    questionText.textContent = '📉 Штрафное поле! -1 очко!'; // Изменено с "Молния! Пропустите следующий ход!"
+                    playSound('bruh');
+                    break;
+                case 'extra_turn':
+                    questionText.textContent = '🎲 Бросьте кубик еще раз!';
+                    playSound('wow');
+                    break;
+                case 'treasure':
+                    questionText.textContent = '💎 Сокровище! +3 очка к счету!';
+                    playSound('wow');
+                    break;
+            }
+            modal.style.display = 'flex';
+        }
+        // Выполнение игрового действия
+        function executeGameAction(action) {
+            switch(action) {
+                case 'bonus':
+                    updateScore(currentPlayer, 2);
+                    showScorePopup(2, true);
+                    nextPlayer();
+                    break;
+                case 'penalty': // Изменено с 'skip'
+                    // Штраф -1 очко
+                    updateScore(currentPlayer, -1);
+                    showScorePopup(-1, false);
+                    nextPlayer();
+                    break;
+                case 'extra_turn':
+                    // Разрешаем бросок кубика снова
+                    document.getElementById('rollBtn').disabled = false;
+                    break;
+                case 'treasure':
+                    updateScore(currentPlayer, 3);
+                    showScorePopup(3, true);
+                    nextPlayer();
+                    break;
+            }
+        }
+        // Обновление счета
+        function updateScore(player, points) {
+            scores[player - 1] += points;
+            // Корректируем падеж для "очков"
+            let scoreWord;
+            const absScore = Math.abs(scores[player - 1]);
+            if (absScore % 10 === 1 && absScore % 100 !== 11) {
+                scoreWord = 'очко';
+            } else if (absScore % 10 >= 2 && absScore % 10 <= 4 && (absScore % 100 < 10 || absScore % 100 >= 20)) {
+                scoreWord = 'очка';
+            } else {
+                scoreWord = 'очков';
+            }
+            document.getElementById(`score${player}`).textContent = `${scores[player - 1]} ${scoreWord}`;
+        }
+        // Следующий игрок
+        function nextPlayer() {
+            if (gameEnded) return; // Не меняем игрока, если игра окончена
+            currentPlayer = currentPlayer === 1 ? 2 : 1;
+            const currentAvatar = document.getElementById('currentAvatar');
+            const currentTeam = document.getElementById('currentTeam');
+            if (currentPlayer === 1) {
+                currentAvatar.textContent = '🔥';
+                currentAvatar.style.background = 'linear-gradient(135deg, #ff9a9e, #fecfef)';
+                currentAvatar.style.borderColor = '#ff6b6b';
+                currentTeam.textContent = teamNames[0];
+            } else {
+                currentAvatar.textContent = '💎';
+                currentAvatar.style.background = 'linear-gradient(135deg, #a8edea, #fed6e3)';
+                currentAvatar.style.borderColor = '#4ecdc4';
+                currentTeam.textContent = teamNames[1];
+            }
+            document.getElementById('rollBtn').disabled = false;
+        }
+        // Показ экрана победы
+        function showVictory() {
+            gameEnded = true;
+            playSound('victory');
+            const victoryScreen = document.getElementById('victoryScreen');
+            const winnerAvatar = document.getElementById('winnerAvatar');
+            const winnerText = document.getElementById('winnerText');
+            const scoresText = document.getElementById('scoresText'); // Новый элемент
+            
+            // Добавляем мигание всех аватаров в игре
+            const allAvatars = document.querySelectorAll('.avatar');
+            allAvatars.forEach(avatar => {
+                avatar.style.animation = 'bounce 0.5s infinite, avatarPulse 1s infinite alternate';
+            });
+
+            // Новая логика определения победителя: тот, у кого больше очков
+            let winnerIndex;
+            let winnerMessage;
+            let scoresMessage;
+
+            if (scores[0] > scores[1]) {
+                winnerIndex = 0;
+                winnerMessage = `${teamNames[0]} победила!`;
+            } else if (scores[1] > scores[0]) {
+                winnerIndex = 1;
+                winnerMessage = `${teamNames[1]} победила!`;
+            } else {
+                // Ничья по очкам
+                winnerIndex = 0; // По умолчанию первая команда
+                winnerMessage = `Ничья! ${teamNames[0]} побеждает по умолчанию.`;
+            }
+            
+            // Формируем сообщение с очками обоих игроков
+            scoresMessage = `Счёт: ${teamNames[0]} - ${scores[0]}, ${teamNames[1]} - ${scores[1]}`;
+
+            // Установка визуальных элементов победителя
+            if (winnerIndex === 0) {
+                winnerAvatar.textContent = '🔥';
+                winnerAvatar.style.background = 'linear-gradient(135deg, #ff9a9e, #fecfef)';
+                winnerAvatar.style.borderColor = '#ff6b6b';
+            } else {
+                winnerAvatar.textContent = '💎';
+                winnerAvatar.style.background = 'linear-gradient(135deg, #a8edea, #fed6e3)';
+                winnerAvatar.style.borderColor = '#4ecdc4';
+            }
+            winnerText.textContent = winnerMessage;
+            scoresText.textContent = scoresMessage; // Отображаем очки
+
+            victoryScreen.style.display = 'flex';
+        }
+        // Перезапуск игры
+        function restartGame() {
+            currentPlayer = 1;
+            playerPositions = [0, 0];
+            scores = [0, 0];
+            gameEnded = false;
+            currentRound = 0;
+            hasReachedFinish = false; // Сброс флага
+            document.getElementById('score1').textContent = '0 очков';
+            document.getElementById('score2').textContent = '0 очков';
+            document.getElementById('victoryScreen').style.display = 'none';
+            document.getElementById('setupScreen').style.display = 'flex';
+            document.getElementById('rollBtn').disabled = false;
+            // Сброс анимаций аватаров
+            const allAvatars = document.querySelectorAll('.avatar');
+            allAvatars.forEach(avatar => {
+                avatar.style.animation = 'bounce 2s infinite';
+            });
+            // Очистка полей ввода
+            document.getElementById('team1Name').value = '';
+            document.getElementById('team2Name').value = '';
+            updatePiecePositions();
+            showDiceValue(1);
+        }
+        // Инициализация игры при загрузке
+        window.onload = function() {
+            // Игра начинается с экрана настройки
+            // Добавляем обработчики для Enter в полях ввода
+            document.getElementById('team1Name').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('team2Name').focus();
+                }
+            });
+            document.getElementById('team2Name').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    startGame();
+                }
+            });
+            // Добавляем обработчик для пробела для броска кубика
+            document.addEventListener('keydown', function(e) {
+                if (e.code === 'Space' && !gameEnded && !document.getElementById('rollBtn').disabled) {
+                    e.preventDefault();
+                    rollDice();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
